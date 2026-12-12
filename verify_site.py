@@ -3,7 +3,7 @@ from html.parser import HTMLParser
 import json, math, re, xml.etree.ElementTree as ET
 site=Path("site")
 expected=["design.html","force-My.svg","force-Mz.svg","force-N.svg","force-Rz.svg","force-T.svg","force-Vy.svg","force-Vz.svg","force-def.svg","foundation-screen.svg","geometry.html","index.html","model-FF.json","model-GF.json","model-TF.json","model-geometry.json","model-isometric.svg","model-plan.svg","model.css","model.js","more.html","projects.html","refinement.html","report.html","staircase.html","studio.html","style.css","truss.svg","visuals.css","visuals.js"]
-expected=sorted(expected+["narayani.html","systems.html","systems-r000002.json"])
+expected=sorted(expected+["narayani.html","systems.html","systems-r000002.json","foundation-r000003.json"])
 assert sorted(p.name for p in site.iterdir())==expected
 class Document(HTMLParser):
     def __init__(self):
@@ -98,3 +98,11 @@ assert "From load path to structural detail." in (site/"index.html").read_text()
 assert 'href="narayani.html"' in (site/"projects.html").read_text()
 assert "synthetic models" in systems and "not an order quantity" in systems
 print("Universal structural arrangements and separate project presentation passed.")
+
+foundation=json.loads((site/"foundation-r000003.json").read_text())
+assert foundation["edition"]=="R000003"
+assert [r["allowable_gross_kPa"] for r in foundation["groups"]]==[150,80,35]
+assert [r["complete_arrays"] for r in foundation["groups"]]==[4,4,1]
+assert 'id="foundation-contact"' in systems and "not site soil recommendations" in systems
+for r in foundation["groups"]:
+    assert f'<tr><th>{r["allowable_gross_kPa"]}</th><td>{r["configurations"]}</td><td>{r["complete_arrays"]} of {r["configurations"]}</td></tr>' in systems
