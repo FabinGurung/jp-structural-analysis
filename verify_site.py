@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 import json, math, re, xml.etree.ElementTree as ET
 site=Path("site")
 expected=["design.html","force-My.svg","force-Mz.svg","force-N.svg","force-Rz.svg","force-T.svg","force-Vy.svg","force-Vz.svg","force-def.svg","foundation-screen.svg","geometry.html","index.html","model-FF.json","model-GF.json","model-TF.json","model-geometry.json","model-isometric.svg","model-plan.svg","model.css","model.js","more.html","projects.html","refinement.html","report.html","staircase.html","studio.html","style.css","truss.svg","visuals.css","visuals.js"]
+expected=sorted(expected+["narayani.html","systems.html","systems-r000002.json"])
 assert sorted(p.name for p in site.iterdir())==expected
 class Document(HTMLParser):
     def __init__(self):
@@ -71,10 +72,29 @@ for name in ["index.html","projects.html","report.html","design.html","refinemen
     assert page.count('aria-current="page"')==1,name
 assert 'Free residual' not in geometry and 'Force moment residual' not in geometry
 assert 'Global equilibrium residual' not in report
-assert '984.19' in (site/"index.html").read_text() and '0.74041' in (site/"index.html").read_text()
+assert '984.19' in (site/"narayani.html").read_text() and '0.74041' in (site/"narayani.html").read_text()
 
 # Client portfolio contains published studies only, without empty project cards.
 assert 'Harisharan' not in (site/'projects.html').read_text()
-for name in ['index.html','projects.html','report.html','design.html','refinement.html','geometry.html']:
+for name in ['narayani.html','projects.html','report.html','design.html','refinement.html','geometry.html']:
     page=(site/name).read_text()
     assert 'Earlier frame-based design study' in page, name
+
+# Universal public projection, separate from the historical building study.
+pub=json.loads((site/"systems-r000002.json").read_text())
+assert pub["edition"]=="R000002" and len(pub["models"])==4
+assert pub["longitudinal"]=={"segments":238,"states":6544,"inside":6544}
+assert sum(m["members"] for m in pub["models"])==238
+systems=(site/"systems.html").read_text()
+for m in pub["models"]:
+    for key in ["strip_deflection_mm","frame_node_deflection_mm","gross_frame_m3"]:
+        assert f'{m[key]:.3f}' in systems, (m["id"],key)
+for name in ["index.html","systems.html","narayani.html"]:
+    page=(site/name).read_text()
+    assert 'not for construction or procurement' in page
+    assert 'docs.google.com' not in page and 'drive.google.com' not in page
+    assert page.count('aria-current="page"')==1
+assert "From load path to structural detail." in (site/"index.html").read_text()
+assert 'href="narayani.html"' in (site/"projects.html").read_text()
+assert "synthetic models" in systems and "not an order quantity" in systems
+print("Universal structural arrangements and separate project presentation passed.")
