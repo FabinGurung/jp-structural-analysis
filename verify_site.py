@@ -72,3 +72,9 @@ for name in ["index.html","projects.html","report.html","design.html","refinemen
 assert 'Free residual' not in geometry and 'Force moment residual' not in geometry
 assert 'Global equilibrium residual' not in report
 assert '984.19' in (site/"index.html").read_text() and '0.74041' in (site/"index.html").read_text()
+
+# Client portfolio contains published studies only, without empty project cards.
+assert 'Harisharan' not in (site/'projects.html').read_text()
+for name in ['index.html','projects.html','report.html','design.html','refinement.html','geometry.html']:
+    page=(site/name).read_text()
+    assert 'Earlier frame-based design study' in page, name
