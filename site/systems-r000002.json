@@ -1,0 +1,144 @@
+{
+  "edition": "R000002",
+  "scope": "Synthetic structural arrangement and longitudinal section study; not for construction or procurement",
+  "models": [
+    {
+      "id": "baseline",
+      "grid": {
+        "x": [
+          0,
+          6,
+          10
+        ],
+        "y": [
+          0,
+          4,
+          8
+        ],
+        "z": [
+          0,
+          1.2,
+          3.2,
+          6.2
+        ],
+        "secondary": false,
+        "tie_levels": [],
+        "plinth_levels": [
+          1
+        ]
+      },
+      "members": 63,
+      "slab_area_m2": 160,
+      "secondary_segments": 0,
+      "tie_segments": 0,
+      "plinth_segments": 12,
+      "strip_deflection_mm": 16.200000000000003,
+      "frame_node_deflection_mm": 0.4456540588429971,
+      "gross_frame_m3": 29.853
+    },
+    {
+      "id": "secondary",
+      "grid": {
+        "x": [
+          0,
+          6,
+          10
+        ],
+        "y": [
+          0,
+          4,
+          8
+        ],
+        "z": [
+          0,
+          1.2,
+          3.2,
+          6.2
+        ],
+        "secondary": true,
+        "tie_levels": [],
+        "plinth_levels": [
+          1
+        ]
+      },
+      "members": 83,
+      "slab_area_m2": 160,
+      "secondary_segments": 8,
+      "tie_segments": 0,
+      "plinth_segments": 12,
+      "strip_deflection_mm": 1.0125000000000002,
+      "frame_node_deflection_mm": 2.690599667410188,
+      "gross_frame_m3": 33.053
+    },
+    {
+      "id": "tie_and_plinth",
+      "grid": {
+        "x": [
+          0,
+          6,
+          10
+        ],
+        "y": [
+          0,
+          4,
+          8
+        ],
+        "z": [
+          0,
+          0.6,
+          1.2,
+          3.2,
+          6.2
+        ],
+        "secondary": false,
+        "tie_levels": [
+          1
+        ],
+        "plinth_levels": [
+          2
+        ]
+      },
+      "members": 84,
+      "slab_area_m2": 160,
+      "secondary_segments": 0,
+      "tie_segments": 12,
+      "plinth_segments": 12,
+      "strip_deflection_mm": 16.200000000000003,
+      "frame_node_deflection_mm": 0.4484239853085181,
+      "gross_frame_m3": 34.578
+    },
+    {
+      "id": "alternate_geometry",
+      "grid": {
+        "x": [
+          0,
+          3
+        ],
+        "y": [
+          0,
+          5
+        ],
+        "z": [
+          0,
+          3
+        ],
+        "secondary": false,
+        "tie_levels": [],
+        "plinth_levels": []
+      },
+      "members": 8,
+      "slab_area_m2": 15,
+      "secondary_segments": 0,
+      "tie_segments": 0,
+      "plinth_segments": 0,
+      "strip_deflection_mm": 1.0125000000000002,
+      "frame_node_deflection_mm": 0.034734375000000005,
+      "gross_frame_m3": 4.32
+    }
+  ],
+  "longitudinal": {
+    "segments": 238,
+    "states": 6544,
+    "inside": 6544
+  }
+}
