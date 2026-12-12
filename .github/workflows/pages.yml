@@ -19,6 +19,14 @@ jobs:
           persist-credentials: false
       - name: Verify publication content
         run: python verify_site.py
+      - name: Browser publication QA
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.55.0
+          python -m http.server 8765 --bind 127.0.0.1 --directory site > /tmp/structural-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 15); do curl -fsS http://127.0.0.1:8765/index.html >/dev/null && break; sleep 1; done
+          node verify_browser.cjs
       - name: Store website preview
         uses: actions/upload-artifact@v4
         with:

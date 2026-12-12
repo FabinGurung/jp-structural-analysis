@@ -1,0 +1,27 @@
+{
+  "edition": "R000003",
+  "scope": "Synthetic full-contact footing array studies; prescribed geometry search and assumed soil limits, not a foundation design",
+  "groups": [
+    {
+      "allowable_gross_kPa": 150,
+      "configurations": 4,
+      "complete_arrays": 4,
+      "individual_supports": 31,
+      "individual_candidates": 31
+    },
+    {
+      "allowable_gross_kPa": 80,
+      "configurations": 4,
+      "complete_arrays": 4,
+      "individual_supports": 31,
+      "individual_candidates": 31
+    },
+    {
+      "allowable_gross_kPa": 35,
+      "configurations": 4,
+      "complete_arrays": 1,
+      "individual_supports": 31,
+      "individual_candidates": 21
+    }
+  ]
+}
