@@ -3,7 +3,7 @@ from html.parser import HTMLParser
 import json, math, re, xml.etree.ElementTree as ET
 site=Path("site")
 expected=["design.html","force-My.svg","force-Mz.svg","force-N.svg","force-Rz.svg","force-T.svg","force-Vy.svg","force-Vz.svg","force-def.svg","foundation-screen.svg","geometry.html","index.html","model-FF.json","model-GF.json","model-TF.json","model-geometry.json","model-isometric.svg","model-plan.svg","model.css","model.js","more.html","projects.html","refinement.html","report.html","staircase.html","studio.html","style.css","truss.svg","visuals.css","visuals.js"]
-expected=sorted(expected+["narayani.html","systems.html","systems-r000002.json","foundation-r000003.json"])
+expected=sorted(expected+["narayani.html","systems.html","systems-r000002.json","foundation-r000003.json","foundation-r000004.json"])
 assert sorted(p.name for p in site.iterdir())==expected
 class Document(HTMLParser):
     def __init__(self):
@@ -106,3 +106,13 @@ assert [r["complete_arrays"] for r in foundation["groups"]]==[4,4,1]
 assert 'id="foundation-contact"' in systems and "not site soil recommendations" in systems
 for r in foundation["groups"]:
     assert f'<tr><th>{r["allowable_gross_kPa"]}</th><td>{r["configurations"]}</td><td>{r["complete_arrays"]} of {r["configurations"]}</td></tr>' in systems
+
+layout=json.loads((site/"foundation-r000004.json").read_text())
+assert layout["edition"]=="R000004-R02"
+assert [m["complete"] for m in layout["modes"]]==[9,12,12]
+assert all(m["scenarios"]==12 for m in layout["modes"])
+assert len(layout["weak_soil_comparison"])==12
+assert 'id="foundation-alternatives"' in systems and "not order quantities" in systems
+assert sum(r["area_m2"] is None for r in layout["weak_soil_comparison"])==3
+for r in layout["weak_soil_comparison"]:
+    if r["area_m2"] is not None: assert f'{r["area_m2"]:.3f}' in systems

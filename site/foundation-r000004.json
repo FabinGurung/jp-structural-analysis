@@ -1,0 +1,179 @@
+{
+  "edition": "R000004-R02",
+  "scope": "Synthetic rectangular full-contact layout search; not a structural or geotechnical design",
+  "modes": [
+    {
+      "mode": "isolated",
+      "scenarios": 12,
+      "complete": 9
+    },
+    {
+      "mode": "grouped",
+      "scenarios": 12,
+      "complete": 12
+    },
+    {
+      "mode": "raft",
+      "scenarios": 12,
+      "complete": 12
+    }
+  ],
+  "weak_soil_comparison": [
+    {
+      "configuration": "baseline",
+      "mode": "isolated",
+      "area_m2": null
+    },
+    {
+      "configuration": "baseline",
+      "mode": "grouped",
+      "area_m2": 97.625
+    },
+    {
+      "configuration": "baseline",
+      "mode": "raft",
+      "area_m2": 93.08999999999999
+    },
+    {
+      "configuration": "secondary",
+      "mode": "isolated",
+      "area_m2": null
+    },
+    {
+      "configuration": "secondary",
+      "mode": "grouped",
+      "area_m2": 99.14999999999999
+    },
+    {
+      "configuration": "secondary",
+      "mode": "raft",
+      "area_m2": 93.08999999999999
+    },
+    {
+      "configuration": "tie_and_plinth",
+      "mode": "isolated",
+      "area_m2": null
+    },
+    {
+      "configuration": "tie_and_plinth",
+      "mode": "grouped",
+      "area_m2": 101.25
+    },
+    {
+      "configuration": "tie_and_plinth",
+      "mode": "raft",
+      "area_m2": 93.08999999999999
+    },
+    {
+      "configuration": "alternate_geometry",
+      "mode": "isolated",
+      "area_m2": 15.25
+    },
+    {
+      "configuration": "alternate_geometry",
+      "mode": "grouped",
+      "area_m2": 11.9
+    },
+    {
+      "configuration": "alternate_geometry",
+      "mode": "raft",
+      "area_m2": 21.09
+    }
+  ],
+  "example": {
+    "configuration": "baseline",
+    "assumed_gross_kPa": 35,
+    "bounds_m": [
+      -1.8,
+      -1.8,
+      11.8,
+      9.8
+    ],
+    "supports": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        6,
+        8
+      ],
+      [
+        10,
+        0
+      ],
+      [
+        10,
+        4
+      ],
+      [
+        10,
+        8
+      ]
+    ],
+    "layouts": [
+      {
+        "mode": "grouped",
+        "rectangles": [
+          [
+            8.7,
+            -1.3,
+            11.2,
+            1.2
+          ],
+          [
+            8.7,
+            2.2,
+            11.2,
+            8.7
+          ],
+          [
+            -0.35,
+            -1.3,
+            7.7,
+            1.2
+          ],
+          [
+            -1.3,
+            1.2,
+            1.2,
+            9.7
+          ],
+          [
+            3.7,
+            1.7,
+            8.2,
+            9.2
+          ]
+        ]
+      },
+      {
+        "mode": "raft",
+        "rectangles": [
+          [
+            -0.35,
+            -0.35,
+            10.35,
+            8.35
+          ]
+        ]
+      }
+    ]
+  }
+}
