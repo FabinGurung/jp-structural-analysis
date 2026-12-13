@@ -227,3 +227,24 @@ function diagnostic(cases,steel,reacts,mats,shear){
  return {counts,minL,maxRatio,worst,maxContinuationDelta,pads:{bondFail:badPads.size,fullYieldShort:fullFailPads.size,continuationFail:contPads.size},sc,detail};
 }
 ```
+
+## sar_r9b_geometry_trial.js
+
+Backend-only geometric candidate pre-screen. Does not establish renewed contact equilibrium or strength, and is not incorporated into the published R000009-A numerical projection.
+
+```javascript
+function geometryTrial(cases,configs,shear,anchors){
+ const key=(...xs)=>xs.join("|"), cfg=new Map(configs.map(r=>[r[0],JSON.parse(r[1])])), amap=new Map(anchors.map(r=>[r[0],r])), pads=new Map;
+ for(const r of cases){const k=key(r[0],r[1]);const rect=r.slice(4,8);if(!pads.has(k))pads.set(k,{scenario:r[0],pad:r[1],rect,ext:[0,0,0,0],states:0});else if(rect.some((v,i)=>Math.abs(v-pads.get(k).rect[i])>1e-9))throw Error("case geometry differs");}
+ if(pads.size!==66||amap.size!==2580||shear.length!==2580||cases.length!==330)throw Error("source coverage");
+ let count=0, maxExtension=0;
+ for(const r of shear){const a=amap.get(key(...r.slice(0,6)));if(!a)throw Error("missing anchorage state");if(a[4]!=="HOLD_EXTENSION")continue;const p=pads.get(key(r[0],r[1]));const ax=r[3]==="X"?0:1,si=ax+(r[4]==="plus"?2:0);const required=Math.max(0,2*r[9]-a[1]);if(!(required>0&&Math.abs(r[7])>1e-8))throw Error("invalid state");p.ext[si]=Math.max(p.ext[si],required);p.states++;count++;maxExtension=Math.max(maxExtension,required);}
+ const overlap=(a,b)=>Math.min(a[2],b[2])-Math.max(a[0],b[0])>1e-8&&Math.min(a[3],b[3])-Math.max(a[1],b[1])>1e-8;
+ const area=a=>(a[2]-a[0])*(a[3]-a[1]);
+ for(const p of pads.values()){p.trial=p.rect.map((x,i)=>x+(i<2?-1:1)*p.ext[i]/1000);const b=cfg.get(p.scenario).bounds_m;p.inside=p.trial.every((x,i)=>i<2?x>=b[i]-1e-8:x<=b[i]+1e-8);p.delta=area(p.trial)-area(p.rect);}
+ let baselineOverlap=0;for(const p of pads.values()){const others=[...pads.values()].filter(q=>q.scenario===p.scenario&&q.pad!==p.pad);p.oldConflicts=others.filter(q=>overlap(p.rect,q.rect)).map(q=>q.pad);baselineOverlap+=p.oldConflicts.length;p.individual=others.filter(q=>overlap(p.trial,q.rect)).map(q=>q.pad);p.simultaneous=others.filter(q=>overlap(p.trial,q.trial)).map(q=>q.pad);}
+ if(baselineOverlap)throw Error("baseline overlaps");
+ const affected=[...pads.values()].filter(p=>p.states), scenarios=[...new Set(affected.map(p=>p.scenario))].map(s=>{const t=[...pads.values()].filter(p=>p.scenario===s),a=t.filter(p=>p.states);return [s,a.length,a.reduce((n,p)=>n+p.states,0),a.filter(p=>p.inside&&!p.individual.length).length,t.every(p=>p.inside&&!p.simultaneous.length),a.reduce((n,p)=>n+p.delta,0)]});
+ return {count,affected:affected.length,maxExtension,inside:affected.filter(p=>p.inside).length,individual:affected.filter(p=>p.inside&&!p.individual.length).length,simultaneous:affected.filter(p=>p.inside&&!p.simultaneous.length).length,boundaryFail:affected.filter(p=>!p.inside).length,individualOverlap:affected.filter(p=>p.individual.length).length,simultaneousOverlap:affected.filter(p=>p.simultaneous.length).length,scenarios,affectedRows:affected.map(p=>[p.scenario+"|"+p.pad,p.states,JSON.stringify(p.ext),JSON.stringify(p.trial),!p.inside?"BOUNDARY":p.individual.length?"NEIGHBOR_OVERLAP":p.simultaneous.length?"COMBINED_OVERLAP":"GEOMETRY_ONLY"])};
+}
+```
