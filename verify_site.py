@@ -3,7 +3,7 @@ from html.parser import HTMLParser
 import json, math, re, xml.etree.ElementTree as ET
 site=Path("site")
 expected=["design.html","force-My.svg","force-Mz.svg","force-N.svg","force-Rz.svg","force-T.svg","force-Vy.svg","force-Vz.svg","force-def.svg","foundation-screen.svg","geometry.html","index.html","model-FF.json","model-GF.json","model-TF.json","model-geometry.json","model-isometric.svg","model-plan.svg","model.css","model.js","more.html","projects.html","refinement.html","report.html","staircase.html","studio.html","style.css","truss.svg","visuals.css","visuals.js"]
-expected=sorted(expected+["narayani.html","systems.html","systems-r000002.json","foundation-r000003.json","foundation-r000004.json","load-transfer-r000005.json"])
+expected=sorted(expected+["narayani.html","systems.html","systems-r000002.json","foundation-r000003.json","foundation-r000004.json","load-transfer-r000005.json","foundation-strength-r000009a.json"])
 assert sorted(p.name for p in site.iterdir())==expected
 class Document(HTMLParser):
     def __init__(self):
@@ -124,3 +124,20 @@ for m in load["models"]:
     assert abs(m["total_applied_kN"]-m["vertical_reactions_kN"])<1e-8
     assert abs(m["slab_dead_kN"]+m["live_kN"]+m["frame_weight_kN"]-m["total_applied_kN"])<1e-8
     for k in ("slab_dead_kN","live_kN","frame_weight_kN","total_applied_kN","vertical_reactions_kN"): assert f'{m[k]:.3f}' in systems
+
+# Public foundation strength study; derived values, no solver execution.
+strength=json.loads((site/"foundation-strength-r000009a.json").read_text())
+assert strength["edition"]=="R000009-A"
+assert strength["contact"]["cases"]==330 and strength["contact"]["partial"]==28
+assert strength["steel"]=={"pads":66,"bands":516,"states":2580,"conditional_shear_exceedances":0}
+a=strength["anchorage"]
+assert a["straight_extension"]+a["insufficient_extension"]==a["nonzero_shear"]==1480
+assert a["insufficient_extension"]==830 and a["affected_pads"]==39
+assert a["interior_perimeters"]+a["edge_crossing_perimeters"]==330
+assert 'id="foundation-strength"' in systems
+assert not re.search(r'STUDY EDITION R[0-9]+',systems)
+for v in ("330","28","49.78%","479.04 kPa","66","516","2580","650 of 1480","830","150 / 180"):
+    assert v in systems,v
+assert "conditional on development and continuation" in systems
+assert "applicable Nepal code compliance" in systems
+assert "docs.google.com" not in systems and "drive.google.com" not in systems

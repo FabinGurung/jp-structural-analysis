@@ -1,0 +1,26 @@
+{
+  "edition": "R000009-A",
+  "scope": "synthetic reference study; not for construction or procurement",
+  "contact": {
+    "cases": 330,
+    "partial": 28,
+    "minimum_contact_fraction": 0.4978257533262117,
+    "peak_uls_gross_kPa": 479.04297846163354
+  },
+  "steel": {
+    "pads": 66,
+    "bands": 516,
+    "states": 2580,
+    "conditional_shear_exceedances": 0
+  },
+  "anchorage": {
+    "nonzero_shear": 1480,
+    "straight_extension": 650,
+    "insufficient_extension": 830,
+    "affected_pads": 39,
+    "full_yield_short": 1930,
+    "maximum_bond_limited_ratio": 0.9523537027995765,
+    "interior_perimeters": 150,
+    "edge_crossing_perimeters": 180
+  }
+}
