@@ -3,7 +3,7 @@ from html.parser import HTMLParser
 import json, math, re, xml.etree.ElementTree as ET
 site=Path("site")
 expected=["design.html","force-My.svg","force-Mz.svg","force-N.svg","force-Rz.svg","force-T.svg","force-Vy.svg","force-Vz.svg","force-def.svg","foundation-screen.svg","geometry.html","index.html","model-FF.json","model-GF.json","model-TF.json","model-geometry.json","model-isometric.svg","model-plan.svg","model.css","model.js","more.html","projects.html","refinement.html","report.html","staircase.html","studio.html","style.css","truss.svg","visuals.css","visuals.js"]
-expected=sorted(expected+["narayani.html","systems.html","systems-r000002.json","foundation-r000003.json","foundation-r000004.json"])
+expected=sorted(expected+["narayani.html","systems.html","systems-r000002.json","foundation-r000003.json","foundation-r000004.json","load-transfer-r000005.json"])
 assert sorted(p.name for p in site.iterdir())==expected
 class Document(HTMLParser):
     def __init__(self):
@@ -116,3 +116,11 @@ assert 'id="foundation-alternatives"' in systems and "not order quantities" in s
 assert sum(r["area_m2"] is None for r in layout["weak_soil_comparison"])==3
 for r in layout["weak_soil_comparison"]:
     if r["area_m2"] is not None: assert f'{r["area_m2"]:.3f}' in systems
+
+load=json.loads((site/"load-transfer-r000005.json").read_text())
+assert load["edition"]=="R000005" and len(load["models"])==4
+assert 'id="load-transfer"' in systems
+for m in load["models"]:
+    assert abs(m["total_applied_kN"]-m["vertical_reactions_kN"])<1e-8
+    assert abs(m["slab_dead_kN"]+m["live_kN"]+m["frame_weight_kN"]-m["total_applied_kN"])<1e-8
+    for k in ("slab_dead_kN","live_kN","frame_weight_kN","total_applied_kN","vertical_reactions_kN"): assert f'{m[k]:.3f}' in systems

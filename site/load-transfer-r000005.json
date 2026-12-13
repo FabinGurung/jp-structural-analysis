@@ -1,0 +1,38 @@
+{
+  "edition": "R000005",
+  "scope": "Synthetic one-way slab and fixed-base frame studies, service gravity equilibrium; not construction or procurement",
+  "models": [
+    {
+      "id": "baseline",
+      "slab_dead_kN": 760,
+      "live_kN": 320,
+      "frame_weight_kN": 746.325,
+      "total_applied_kN": 1826.325,
+      "vertical_reactions_kN": 1826.3250000000003
+    },
+    {
+      "id": "secondary",
+      "slab_dead_kN": 760,
+      "live_kN": 320,
+      "frame_weight_kN": 826.3249999999999,
+      "total_applied_kN": 1906.3249999999998,
+      "vertical_reactions_kN": 1906.3250000000003
+    },
+    {
+      "id": "tie_and_plinth",
+      "slab_dead_kN": 760,
+      "live_kN": 320,
+      "frame_weight_kN": 864.45,
+      "total_applied_kN": 1944.45,
+      "vertical_reactions_kN": 1944.4500000000005
+    },
+    {
+      "id": "alternate_geometry",
+      "slab_dead_kN": 71.25,
+      "live_kN": 30,
+      "frame_weight_kN": 108,
+      "total_applied_kN": 209.25,
+      "vertical_reactions_kN": 209.25000000000003
+    }
+  ]
+}
