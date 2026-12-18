@@ -14,8 +14,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install openseespy==3.7.1.2
-      - run: python engines/opensees/run_engine.py > engine-b-results.json
+      - run: sudo apt-get update && sudo apt-get install -y libblas3 liblapack3 libgfortran5 libgomp1
+      - run: python -m pip install openseespy==3.7.1.2 openseespylinux==3.7.1.2
+      - run: python engines/opensees/run_engine.py --analytical-only
+      - run: python engines/opensees/run_engine.py > engine-b-results.json && cat engine-b-results.json
       - uses: actions/upload-artifact@v4
         with:
           name: engine-b-synthetic-results
