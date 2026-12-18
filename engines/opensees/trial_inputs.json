@@ -1,0 +1,34 @@
+{
+  "schema": "jp.opensees.trial-input.v2",
+  "classification": "SYNTHETIC_REFERENCE",
+  "case_id": "JP-OPENSEES-TRIAL-001",
+  "units": "kN-m-s-kPa",
+  "m01": {
+    "E": 25000000,
+    "nu": 0.2,
+    "gamma": 25,
+    "b": 0.3,
+    "h": 0.5
+  },
+  "m02": {
+    "length": 3,
+    "extra_dead": 10,
+    "live": 5
+  },
+  "m03": {
+    "wind": 4,
+    "seismic_coefficient": 0.1
+  },
+  "expected": {
+    "G_kPa": 10416666.67,
+    "A_m2": 0.15,
+    "Iy_m4": 0.001125,
+    "Iz_m4": 0.003125,
+    "weight_kN_m": 3.75,
+    "selfweight_kN": 11.25,
+    "dead_kN": 21.25,
+    "seismic_kN": 2.375,
+    "EA": 3750000,
+    "EI": 78125
+  }
+}
