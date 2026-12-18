@@ -1,0 +1,22 @@
+name: Engine B M01-M05 synthetic benchmark
+on:
+  push:
+    branches: [engine/opensees-drive-m01-m05]
+    paths: ['engines/opensees/**', '.github/workflows/opensees-drive.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install openseespy==3.7.1.2
+      - run: python engines/opensees/run_engine.py > engine-b-results.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engine-b-synthetic-results
+          path: engine-b-results.json
