@@ -1,0 +1,29 @@
+name: Engine B M01-M10 integrated research
+on:
+  push:
+    branches: [engine/opensees-drive-m01-m10]
+    paths: ['engines/opensees/**', '.github/workflows/opensees-design.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update && sudo apt-get install -y libblas3 liblapack3 libgfortran5 libgomp1
+      - run: python -m pip install openseespy==3.7.1.2 openseespylinux==3.7.1.2 numpy==2.2.6
+      - run: python engines/opensees/run_engine.py > engine-b-upstream.json
+      - run: python engines/opensees/design_runner.py --upstream engine-b-upstream.json > engine-b-m01-m10.json && cat engine-b-m01-m10.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engine-b-m01-m10-source-results
+          path: |
+            engine-b-upstream.json
+            engine-b-m01-m10.json
+            engines/opensees/*.py
+            engines/opensees/*.json
+            .github/workflows/opensees-design.yml
