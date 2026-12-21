@@ -1,4 +1,4 @@
-name: Engine B M01-M10 integrated research
+name: Engine B M01-M10 and 3D frame-shell research
 on:
   push:
     branches: [engine/opensees-drive-m01-m10]
@@ -17,13 +17,15 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y libblas3 liblapack3 libgfortran5 libgomp1
       - run: python -m pip install openseespy==3.7.1.2 openseespylinux==3.7.1.2 numpy==2.2.6
       - run: python engines/opensees/run_engine.py > engine-b-upstream.json
-      - run: python engines/opensees/design_runner.py --upstream engine-b-upstream.json > engine-b-m01-m10.json && cat engine-b-m01-m10.json
+      - run: python engines/opensees/design_runner.py --upstream engine-b-upstream.json > engine-b-m01-m10.json
+      - run: python engines/opensees/frame_shell_runner.py --model engines/opensees/frame_shell_inputs.json --upstream engine-b-upstream.json --output frame-shell-output
       - uses: actions/upload-artifact@v4
         with:
-          name: engine-b-m01-m10-source-results
+          name: engine-b-v4-source-results
           path: |
             engine-b-upstream.json
             engine-b-m01-m10.json
+            frame-shell-output/
             engines/opensees/*.py
             engines/opensees/*.json
             .github/workflows/opensees-design.yml
