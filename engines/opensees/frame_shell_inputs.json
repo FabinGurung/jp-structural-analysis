@@ -1,0 +1,166 @@
+{
+  "schema": "jp.structural.r6p23.rectilinear_multifloor_shell.v0.1",
+  "case_id": "JP_ENGINE_B_V4_SYNTHETIC_2F_FRAME_SHELL",
+  "classification": "SYNTHETIC_REFERENCE",
+  "units": {
+    "force": "kN",
+    "length": "m",
+    "moment": "kN.m",
+    "pressure": "kPa"
+  },
+  "source_refs": {
+    "geometry": "SYNTHETIC_4x4_GRID_TWO_FLOORS",
+    "material": "SYNTHETIC_25GPA_25KNM3_RC",
+    "support": "SYNTHETIC_FOUR_FIXED_CORNER_BASES",
+    "loads": "SYNTHETIC_DEAD_FINISH_IMPOSED_WALL_HX",
+    "diaphragm": "SYNTHETIC_FLEXIBLE_VS_RIGID_MPC_TEST",
+    "code": "RESEARCH_SOURCE_ONLY_NO_COMPLETE_NBC_CHECKS"
+  },
+  "x_grid_m": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "y_grid_m": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "levels_m": [
+    0,
+    3,
+    6
+  ],
+  "concrete": {
+    "E_kN_m2": 25000000,
+    "poisson": 0.2,
+    "unit_weight_kN_m3": 25,
+    "source_id": "SYNTHETIC_CONCRETE_25KNM3_25GPA"
+  },
+  "beam": {
+    "width_m": 0.3,
+    "depth_m": 0.45,
+    "source_id": "SYNTHETIC_BEAM_300x450MM"
+  },
+  "column": {
+    "width_m": 0.4,
+    "depth_m": 0.4,
+    "source_id": "SYNTHETIC_COLUMN_400x400MM"
+  },
+  "floors": [
+    {
+      "level_index": 1,
+      "source_id": "SYNTHETIC_F1_TWO_WAY_SLAB",
+      "thickness_m": 0.12,
+      "finish_kPa": 1.5,
+      "imposed_kPa": 2,
+      "opening_cells": [],
+      "interior_beam_y_grid_indices": [],
+      "interior_beam_x_grid_indices": []
+    },
+    {
+      "level_index": 2,
+      "source_id": "SYNTHETIC_F2_OPENING_SLAB",
+      "thickness_m": 0.12,
+      "finish_kPa": 1.5,
+      "imposed_kPa": 2,
+      "opening_cells": [
+        [
+          1,
+          1
+        ]
+      ],
+      "interior_beam_y_grid_indices": [],
+      "interior_beam_x_grid_indices": []
+    }
+  ],
+  "walls": [
+    {
+      "level_index": 1,
+      "edge": "Y_MIN",
+      "height_m": 2.5,
+      "thickness_m": 0.15,
+      "unit_weight_kN_m3": 18,
+      "opening_area_m2": 1,
+      "source_id": "SYNTHETIC_WALL_NET_OPENING_1M2"
+    }
+  ],
+  "lateral_cases": [
+    {
+      "case_id": "HX",
+      "source_id": "SYNTHETIC_HORIZONTAL_LATERAL_AT_F2",
+      "level_index": 2,
+      "grid_i": 4,
+      "grid_j": 4,
+      "Fx_kN": 10,
+      "Fy_kN": 0,
+      "Fz_kN": 0,
+      "Mx_kNm": 0,
+      "My_kNm": 0,
+      "Mz_kNm": 0
+    },
+    {
+      "case_id": "HY",
+      "source_id": "SYNTHETIC_HORIZONTAL_Y_AT_F2",
+      "level_index": 2,
+      "grid_i": 4,
+      "grid_j": 4,
+      "Fx_kN": 0,
+      "Fy_kN": 10,
+      "Fz_kN": 0,
+      "Mx_kNm": 0,
+      "My_kNm": 0,
+      "Mz_kNm": 0
+    }
+  ],
+  "combinations": [
+    {
+      "id": "U_X_PLUS",
+      "source_id": "SYNTHETIC_COMBO_DL_LL_HX_PLUS",
+      "factors": {
+        "DL": 1.2,
+        "LL": 1.5,
+        "HX": 1
+      }
+    },
+    {
+      "id": "U_X_MINUS",
+      "source_id": "SYNTHETIC_COMBO_DL_LL_HX_MINUS",
+      "factors": {
+        "DL": 1.2,
+        "LL": 1.5,
+        "HX": -1
+      }
+    },
+    {
+      "id": "U_Y_PLUS",
+      "source_id": "SYNTHETIC_COMBO_DL_LL_HY_PLUS",
+      "factors": {
+        "DL": 1.2,
+        "LL": 1.5,
+        "HY": 1
+      }
+    },
+    {
+      "id": "U_Y_MINUS",
+      "source_id": "SYNTHETIC_COMBO_DL_LL_HY_MINUS",
+      "factors": {
+        "DL": 1.2,
+        "LL": 1.5,
+        "HY": -1
+      }
+    },
+    {
+      "id": "S_GRAV",
+      "source_id": "SYNTHETIC_SERVICE_GRAVITY",
+      "factors": {
+        "DL": 1,
+        "LL": 1
+      }
+    }
+  ]
+}
