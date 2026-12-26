@@ -1,0 +1,72 @@
+{
+  "schema": "jp.opensees.signed-design-diagnostic.v1",
+  "classification": "SYNTHETIC_REFERENCE",
+  "M06": {
+    "b": 0.3,
+    "h": 0.5,
+    "cover": 0.05,
+    "area": 0.0016,
+    "fc": 25000,
+    "fy": 500000,
+    "Es": 200000000,
+    "alpha": 0.85,
+    "beta": 0.8,
+    "ecu": 0.003
+  },
+  "M07": {
+    "b": 0.3,
+    "d": 0.45,
+    "As": 0.0012,
+    "fc": 25000,
+    "fy": 500000,
+    "alpha": 0.85,
+    "max_a_over_d": 0.6,
+    "Av": 0.000157,
+    "fyv": 415000,
+    "spacing": 0.15
+  },
+  "M08": {
+    "L": 3,
+    "b": 1,
+    "h": 0.15,
+    "d": 0.12,
+    "As": 0.0006,
+    "fc": 25000,
+    "fy": 500000,
+    "alpha": 0.85,
+    "max_a_over_d": 0.6,
+    "ei_factor": 0.5,
+    "finish": 1,
+    "live": 2,
+    "dead_factor": 1.5,
+    "live_factor": 1.5
+  },
+  "M09": {
+    "B": 1.5,
+    "L": 1.5,
+    "h": 0.45,
+    "gamma": 25,
+    "q_allow": 150
+  },
+  "M10": {
+    "run": 3,
+    "rise": 1.5,
+    "b": 1,
+    "h": 0.18,
+    "d": 0.145,
+    "As": 0.0008,
+    "fc": 25000,
+    "fy": 500000,
+    "alpha": 0.85,
+    "max_a_over_d": 0.6,
+    "ei_factor": 0.5,
+    "step_equiv": 0.075,
+    "finish": 1,
+    "live": 3,
+    "dead_factor": 1.5,
+    "live_factor": 1.5
+  },
+  "beam_effective_cover_m": 0.05,
+  "slab_effective_cover_m": 0.03,
+  "scope": "Explicit synthetic trial inputs; dimensions pulled from canonical M04 model. No adopted bar arrangements or code factors."
+}
